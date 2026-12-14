@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SILVER TOURNAMENT - Free Fire Tournament Pakistan</title>
+<meta name="description" content="SILVER TOURNAMENT - Free Fire Tournament Pakistan. 1vs1, Clash Squad aur BR per-kill tournaments. Register karo, JazzCash se deposit karo aur khelo!">
+<meta property="og:title" content="SILVER TOURNAMENT - Free Fire Tournament Pakistan">
+<meta property="og:description" content="Free Fire tournaments Pakistan - register, deposit JazzCash, join aur prize jeeto.">
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b0e17;color:#f2f4ff;padding-bottom:40px}
+header{background:linear-gradient(135deg,#1a1033,#3b0f1e 55%,#5c1a00);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #ff7a00}
+.logo{font-size:52px;line-height:1}
+h1{font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#ffd76a,#ff7a00,#ff3d3d);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
+.sub{color:#c9cdf5;font-size:14px}
+.balance{display:inline-block;margin-top:12px;background:#141a2e;border:1px solid #ff7a00;border-radius:999px;padding:7px 18px;font-weight:700;color:#ffd76a}
+nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#0b0e17;border-bottom:1px solid #232a45}
+nav button,a.navbtn{border:2px solid #2a3357;background:#141a2e;color:#fff;border-radius:12px;padding:14px 6px;font-size:15px;font-weight:800;letter-spacing:.5px;text-align:center;text-decoration:none;cursor:pointer}
+nav button.active{background:linear-gradient(90deg,#ff7a00,#ff3d3d);border-color:#ff7a00}
+main{padding:16px;max-width:640px;margin:0 auto}
+section{display:none}section.show{display:block}
+.card{background:#141a2e;border:1px solid #232a45;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:20px;margin-bottom:8px;color:#ffd76a}
+.card h3{font-size:17px;margin-bottom:6px}
+.muted{color:#aab1d6;font-size:14px;line-height:1.55}
+.tag{display:inline-block;background:#2a1400;color:#ffb35c;border:1px solid #ff7a00;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px 2px 2px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #232a45;font-size:15px}
+.row:last-child{border-bottom:none}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;background:linear-gradient(90deg,#ff7a00,#ff3d3d);color:#fff;text-align:center;text-decoration:none}
+.btn.alt{background:#1d2745;color:#ffd76a;border:1px solid #ff7a00}
+.btn:disabled{opacity:.55}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px;color:#c9cdf5}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3357;background:#0e1326;color:#fff;font-size:16px}
+input[readonly]{background:#1a1f38;color:#ffd76a;font-weight:800}
+.lock{font-size:13px;color:#ffb35c;margin-top:4px}
+.sshot{border:2px dashed #ff7a00;border-radius:14px;padding:22px 12px;text-align:center;color:#ffb35c;font-weight:700;cursor:pointer;background:#181126}
+.sshot img{max-width:100%;max-height:260px;border-radius:10px;margin-top:10px}
+.msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.5;display:none}
+.msg.ok{display:block;background:#0d2b18;border:1px solid #2ea35c;color:#b9f4cd}
+.msg.err{display:block;background:#33121a;border:1px solid #e04a5a;color:#ffc4cb}
+ul{padding-left:20px;line-height:1.7;font-size:15px}
+.note{background:#221a05;border:1px solid #8a6d1a;color:#ffe2a1;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.hist{font-size:14px;line-height:1.6;color:#c9cdf5}
+select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3357;background:#0e1326;color:#fff;font-size:16px}
+.adminbtn{display:block;width:calc(100% - 32px);max-width:608px;margin:14px auto 0;border:none;border-radius:14px;padding:18px;font-size:19px;font-weight:900;letter-spacing:1px;cursor:pointer;background:linear-gradient(90deg,#ffd76a,#ffb300);color:#231400;box-shadow:0 4px 18px rgba(255,179,0,.35)}
+.btn.small{padding:11px;font-size:14px;margin-top:8px}
+.btn.danger{background:#5c1220;color:#ffc4cb;border:1px solid #e04a5a}
+.btn.green{background:linear-gradient(90deg,#1d9e57,#2ea35c)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reqimg{max-width:100%;max-height:300px;border-radius:10px;margin-top:8px;border:1px solid #2a3357}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#c9cdf5;margin-top:14px}
+.check input{width:22px;height:22px}
+.modalwrap{display:none;position:fixed;inset:0;background:rgba(3,5,12,.82);z-index:50;padding:18px;align-items:center;justify-content:center}
+.modalwrap.show{display:flex}
+.modal{width:100%;max-width:520px;background:#141a2e;border:2px solid #ff7a00;border-radius:18px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.modal h2{color:#ffd76a;margin-bottom:10px}
+.playeritem{background:#0e1326;border:1px solid #2a3357;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.55}
+footer{text-align:center;color:#6d74a0;font-size:12.5px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🏆</div>
+  <h1>SILVER TOURNAMENT</h1>
+  <div class="sub">Free Fire Custom Tournaments — Pakistan</div>
+  <div class="balance">🪙 Coins: <span id="balTop">0</span></div>
+  <button class="adminbtn" onclick="show('admin')">👑 ADMIN PANEL</button>
+  <a class="btn" style="display:block;background:#25D366;color:#fff;margin-top:10px" href="https://whatsapp.com/channel/0029VbERKBTFHWq1vKXK9O0N">💬 WhatsApp Channel Join Karo</a>
+</header>
+
+<nav>
+  <button id="nav-home" class="active" onclick="show('home')">HOME</button>
+  <a class="navbtn" href="https://www.youtube.com/@Allcartoonsforchildren">▶ YOUTUBE CHANNEL</a>
+  <button id="nav-wallet" onclick="show('wallet')">WITHDRAW &amp; DEPOSIT</button>
+  <button id="nav-login" onclick="show('login')">LOGIN &amp; REGISTRATION</button>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="sec-home" class="show">
+  <div class="note">Ye app connected hai — account, coins, tournaments aur deposit/withdraw requests server par save hote hain. Internet zaroori hai.</div>
+  <div class="card">
+    <h2>▶ YouTube Channel</h2>
+    <p class="muted">Tournament join karne ka tareeqa hamari YouTube video par bataya gaya hai. Payment karne ke liye bhi YouTube par video hai. Channel ko <b>subscribe</b> zaroor karo!</p>
+    <a class="btn" href="https://www.youtube.com/@Allcartoonsforchildren">Channel Kholo — Subscribe Karo</a>
+  </div>
+  <div id="tournaments"><div class="card"><p class="muted">Tournaments load ho rahe hain…</p></div></div>
+  <div class="card">
+    <h2>📜 Rules</h2>
+    <ul>
+      <li><b>Only fair players allowed.</b></li>
+      <li>Koi hack, panel ya mod menu nahi — pakre gaye to ban.</li>
+      <li>Solo match mein teaming mana hai.</li>
+      <li>Room ID aur password match time par milega, us se pehle nahi.</li>
+      <li>Apni real In-Game UID likho — coins usi UID par jayenge.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WALLET -->
+<section id="sec-wallet">
+  <div class="card">
+    <h2>💰 Deposit — JazzCash</h2>
+    <p class="muted">Is JazzCash number par payment bhejo:</p>
+    <label>JazzCash Number</label>
+    <input readonly value="03497741119">
+    <label>Account Name</label>
+    <input readonly value="Mehmooda Iqbal">
+    <div class="lock">🔒 Ye number aur naam fixed hai, change nahi ho sakta.</div>
+    <button class="btn alt" onclick="copyNum()">Number Copy Karo</button>
+
+    <label>Amount (Rs)</label>
+    <input id="depAmount" type="number" inputmode="numeric" placeholder="Masalan 100">
+    <label>Tumhara JazzCash Number</label>
+    <input id="depMyNum" type="tel" inputmode="tel" placeholder="03xx-xxxxxxx">
+    <label>Tumhara JazzCash Account Name</label>
+    <input id="depMyName" placeholder="Apna naam likho">
+    <label>In-Game UID</label>
+    <input id="depUid" inputmode="numeric" placeholder="Apni real In-Game UID yahan likho">
+    <p class="muted" style="margin-top:6px">Apni real In-Game UID likho. Coins sirf usi UID wale account par jayenge jo UID tum yahan likhoge. Galat UID likha to coins galat account par chale jayenge.</p>
+    <label>Payment Screenshot</label>
+    <div class="sshot" id="sshotBox" onclick="document.getElementById('sshot').click()">
+      📷 Screenshot select karne ke liye yahan click karo
+      <div id="sshotPreview"></div>
+    </div>
+    <input id="sshot" type="file" accept="image/*" style="display:none">
+    <button class="btn" onclick="submitDeposit()">Deposit Submit Karo</button>
+    <div class="msg" id="depMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏧 Withdraw — JazzCash</h2>
+    <p class="muted">Coins: <b id="balWallet">0</b> (1 coin = Rs 1)</p>
+    <label>Amount (Rs)</label>
+    <input id="wdAmount" type="number" inputmode="numeric" placeholder="Masalan 100">
+    <label>Mera JazzCash Number</label>
+    <input id="wdNum" type="tel" inputmode="tel" placeholder="03xx-xxxxxxx">
+    <label>Mera JazzCash Account Name</label>
+    <input id="wdName" placeholder="Apna naam likho">
+    <label>In-Game UID</label>
+    <input id="wdUid" inputmode="numeric" placeholder="Apni In-Game UID">
+    <button class="btn" onclick="submitWithdraw()">Withdraw Submit Karo</button>
+    <div class="msg" id="wdMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧾 Meri Requests</h2>
+    <div class="hist" id="history">Abhi koi request nahi.</div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="sec-login">
+  <div class="card" id="accountCard" style="display:none">
+    <h2>👤 Mera Account</h2>
+    <div id="accountInfo"></div>
+    <button class="btn alt" onclick="logout()">Logout</button>
+  </div>
+  <div class="card">
+    <h2>📝 Registration</h2>
+    <label>Real Name</label>
+    <input id="regName" placeholder="Apna asal naam">
+    <label>In-Game Name</label>
+    <input id="regIgn" placeholder="Free Fire wala naam">
+    <label>In-Game UID</label>
+    <input id="regUid" inputmode="numeric" placeholder="Apni real In-Game UID">
+    <label>Password</label>
+    <input id="regPass" type="password" placeholder="Password banao">
+    <button class="btn" onclick="register()">Register Karo</button>
+    <div class="msg" id="regMsg"></div>
+  </div>
+  <div class="card">
+    <h2>🔑 Login</h2>
+    <label>In-Game UID</label>
+    <input id="loginUid" inputmode="numeric" placeholder="Apni In-Game UID">
+    <label>Password</label>
+    <input id="loginPass" type="password" placeholder="Password">
+    <button class="btn" onclick="login()">Login Karo</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="sec-admin">
+  <div class="card" id="adminLoginCard">
+    <h2>👑 Admin Panel</h2>
+    <p class="muted">Ye sirf admin ke liye hai. Apna admin password likho.</p>
+    <label>Admin Password</label>
+    <input id="adminPass" type="password" placeholder="Admin password">
+    <button class="btn" onclick="adminLogin()">Admin Panel Kholo</button>
+    <div class="msg" id="adminLoginMsg"></div>
+  </div>
+  <div id="adminArea" style="display:none">
+    <div class="note">Admin data server par hai — sab players ke tournaments, joins aur deposit/withdraw requests yahan nazar aayengi.</div>
+    <button class="btn alt" onclick="adminLogout()">Admin Logout</button>
+
+    <div class="card">
+      <h2>🏆 Tournament Banao / Edit Karo</h2>
+      <input id="tfId" type="hidden">
+      <label>Mode</label>
+      <select id="tfMode">
+        <option>1vs1 Clash Squad</option>
+        <option>1vs1 Lone Wolf</option>
+        <option>Clash Squad 4vs4</option>
+        <option>BR (Battle Royale)</option>
+      </select>
+      <label>Title</label>
+      <input id="tfTitle" placeholder="Masalan BR Per Kill Custom">
+      <label>Date</label>
+      <input id="tfDate" type="date">
+      <label>Time</label>
+      <input id="tfTime" type="time">
+      <label>Prize Pool</label>
+      <input id="tfPrize" placeholder="Masalan Per kill Rs 30 / Winner Rs 90">
+      <label>Entry Fee (Rs)</label>
+      <input id="tfEntry" type="number" inputmode="numeric" placeholder="60">
+      <label>Room ID</label>
+      <input id="tfRoomId" placeholder="Room ID likho">
+      <label>Room Password</label>
+      <input id="tfRoomPass" placeholder="Room password likho">
+      <label class="check"><input id="tfReveal" type="checkbox"> Room ID/Password abhi dikha do (reveal)</label>
+      <button class="btn" onclick="saveTournament()">Tournament Save Karo</button>
+      <button class="btn alt" onclick="clearTournamentForm()">Naya Tournament (Form Saaf Karo)</button>
+      <div class="msg" id="tfMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎮 Tournaments aur Players</h2>
+      <div id="adminTournaments"></div>
+    </div>
+
+    <div class="card">
+      <h2>🪙 Coins Send Karo</h2>
+      <p class="muted">Player ki exact In-Game UID likho. Coins sirf usi UID wale account par jayenge.</p>
+      <label>In-Game UID</label>
+      <input id="coinUid" inputmode="numeric" placeholder="Player ki real In-Game UID">
+      <label>Coins</label>
+      <input id="coinAmt" type="number" inputmode="numeric" placeholder="Masalan 100">
+      <button class="btn alt" onclick="lookupCoinPlayer()">Player Check Karo</button>
+      <div id="coinPlayerInfo"></div>
+      <button class="btn" id="coinSendBtn" style="display:none" onclick="sendCoins()">Coins Bhej Do</button>
+      <div class="msg" id="coinMsg"></div>
+      <h3 style="margin-top:16px">Coins History</h3>
+      <div class="hist" id="coinHistory">Abhi koi coins nahi bheje.</div>
+    </div>
+
+    <div class="card">
+      <h2>💰 Deposit / Withdraw Requests</h2>
+      <div id="adminRequests"></div>
+    </div>
+
+    <div class="card">
+      <h2>👥 Registered Players (server par)</h2>
+      <div class="hist" id="adminPlayers">Abhi koi player register nahi.</div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="modalwrap" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+  <div class="modal">
+    <h2 id="joinModalTitle">✅ Join Confirm Karo</h2>
+    <div id="joinModalBody"></div>
+    <div class="msg" id="joinModalMsg"></div>
+    <button class="btn green" id="joinConfirmBtn" onclick="confirmJoin()">Confirm — Join Karo</button>
+    <button class="btn alt" onclick="closeJoinModal()">Cancel</button>
+  </div>
+</div>
+<footer>SILVER TOURNAMENT — Only fair players allowed</footer>
+
+<script>
+/* ===== SILVER TOURNAMENT — Connected version (Supabase) ===== */
+var SB_URL='https://ddwykbyxarajtavqzsih.supabase.co';
+var SB_KEY='sb_publishable_hWqSSkOIN2DYJrKljlYQrg_9K0dqR-o';
+function sb(path,method,body){
+  return fetch(SB_URL+'/rest/v1'+path,{
+    method:method||'GET',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,
+      'Content-Type':'application/json','Prefer':'return=representation'},
+    body:body!==undefined?JSON.stringify(body):undefined
+  }).then(function(r){
+    return r.text().then(function(t){
+      var data=null; try{data=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok)throw new Error((data&&data.message)||('Server error '+r.status));
+      return data;
+    });
+  });
+}
+function enc(v){return encodeURIComponent(v)}
+var LS={get:function(k,d){try{var v=localStorage.getItem('silver_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+set:function(k,v){try{localStorage.setItem('silver_'+k,JSON.stringify(v))}catch(e){}}};
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}return 'h'+h}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function msg(id,text,ok){var el=document.getElementById(id);el.textContent=text;el.className='msg '+(ok?'ok':'err')}
+function netErr(e){return 'Internet/server masla: '+e.message+'. Internet check karke dobara try karo.'}
+
+/* Server state caches */
+var me=null;               /* logged-in player row */
+var tournamentsCache=[];
+var entriesCache=[];       /* all entries */
+var myRequests=[];
+var adminPlayers=[];
+var adminRequests=[];
+var loading=true;
+
+function sessionUid(){return LS.get('session',null)}
+function balance(){return me?(me.coins||0):0}
+function whenText(t){if(t.date||t.time)return (t.date||'')+' '+(t.time||'');return 'Time admin batayega'}
+function roomOpen(t){
+  if(t.reveal)return true;
+  if(t.date&&t.time){var d=new Date(t.date+'T'+t.time);if(!isNaN(d)&&new Date()>=d)return true}
+  return false;
+}
+function entriesFor(id){return entriesCache.filter(function(e){return e.tournament_id===id})}
+function hasJoined(id){
+  var uid=sessionUid();if(!uid)return false;
+  return entriesCache.some(function(e){return e.tournament_id===id&&String(e.uid)===String(uid)});
+}
+function show(name){
+  ['home','wallet','login','admin'].forEach(function(n){
+    document.getElementById('sec-'+n).classList.toggle('show',n===name);
+    var b=document.getElementById('nav-'+n);if(b)b.classList.toggle('active',n===name);
+  });
+  window.scrollTo(0,0);refresh();
+}
+function refresh(){
+  var jobs=[
+    sb('/tournaments?select=*&order=created_at.asc'),
+    sb('/entries?select=*&order=joined_at.asc')
+  ];
+  var uid=sessionUid();
+  if(uid){
+    jobs.push(sb('/players?select=*&uid=eq.'+enc(uid)));
+    jobs.push(sb('/wallet_requests?select=id,type,uid,amount,number,name,status,created_at&uid=eq.'+enc(uid)+'&order=created_at.desc'));
+  }
+  if(isAdmin()){
+    jobs.push(sb('/players?select=*&order=created_at.asc'));
+    jobs.push(sb('/wallet_requests?select=*&order=created_at.desc'));
+  }
+  return Promise.all(jobs).then(function(res){
+    tournamentsCache=res[0]||[];entriesCache=res[1]||[];
+    var i=2;
+    if(uid){me=(res[i]&&res[i][0])||null;i++;myRequests=res[i]||[];i++}
+    else{me=null;myRequests=[]}
+    if(isAdmin()){adminPlayers=res[i]||[];i++;adminRequests=res[i]||[]}
+    loading=false;render();
+  }).catch(function(e){
+    loading=false;render();
+    var el=document.getElementById('tournaments');
+    if(el&&!tournamentsCache.length)
+      el.innerHTML='<div class="card"><h3>⚠ Server se connect nahi ho saka</h3><p class="muted">'+esc(netErr(e))+'</p><button class="btn" onclick="refresh()">Dobara Try Karo</button></div>';
+  });
+}
+function render(){
+  document.getElementById('balTop').textContent=balance();
+  document.getElementById('balWallet').textContent=balance();
+  if(tournamentsCache.length||!loading){
+    document.getElementById('tournaments').innerHTML=tournamentsCache.length?tournamentsCache.map(function(t){
+      var list=entriesFor(t.id);
+      var isJ=hasJoined(t.id);
+      return '<div class="card"><span class="tag">'+esc(t.mode)+'</span><h3>'+esc(t.title)+'</h3>'
+      +'<div class="row"><span>Entry Fees</span><b>Rs '+esc(t.entry)+'</b></div>'
+      +'<div class="row"><span>Prize</span><b>'+esc(t.prize)+'</b></div>'
+      +'<div class="row"><span>Date / Time</span><b>'+esc(whenText(t))+'</b></div>'
+      +((isJ&&roomOpen(t)&&(t.room_id||t.room_pass))
+        ?'<div class="row"><span>Room ID</span><b>'+esc(t.room_id||'-')+'</b></div><div class="row"><span>Room Password</span><b>'+esc(t.room_pass||'-')+'</b></div>'
+        :'<div class="row"><span>Room ID / Password</span><b>🔒 Match time par milega</b></div>')
+      +'<div class="row"><span>Players</span><b>'+(list.length?esc(list.map(function(x){return x.ign}).join(', ')):'Abhi koi nahi')+'</b></div>'
+      +(isJ?'<button class="btn" disabled>✅ Join Kar Liya</button>'
+           :'<button class="btn" onclick="joinT(\''+esc(t.id)+'\')">Tournament Join Karo — Rs '+esc(t.entry)+'</button>')
+      +'</div>';
+    }).join('')
+    :'<div class="card"><h3>🏆 Abhi koi tournament nahi hai.</h3><p class="muted">Admin jald naya tournament lagayega. YouTube channel ko subscribe kar lo taake naye tournament ki khabar mil jaye.</p></div>';
+  }
+  document.getElementById('history').innerHTML=myRequests.length?myRequests.map(function(r){
+    return '• '+esc(r.type)+' Rs '+esc(r.amount)+' — UID '+esc(r.uid)+' — '+esc(r.status)+' ('+esc(String(r.created_at||'').slice(0,10))+')';
+  }).join('<br>'):'Abhi koi request nahi.';
+  var card=document.getElementById('accountCard');
+  if(me){
+    card.style.display='block';
+    document.getElementById('accountInfo').innerHTML=
+      '<div class="row"><span>Real Name</span><b>'+esc(me.real_name)+'</b></div>'
+     +'<div class="row"><span>In-Game Name</span><b>'+esc(me.ign)+'</b></div>'
+     +'<div class="row"><span>In-Game UID</span><b>'+esc(me.uid)+'</b></div>'
+     +'<div class="row"><span>Coins</span><b>🪙 '+balance()+'</b></div>';
+    var du=document.getElementById('depUid'),wu=document.getElementById('wdUid');
+    if(du&&!du.value)du.value=me.uid;
+    if(wu&&!wu.value)wu.value=me.uid;
+  }else{card.style.display='none'}
+  renderAdmin();
+}
+/* ===== Join ===== */
+var pendingJoinId='';
+function joinT(id){
+  if(!me){alert('Pehle LOGIN & REGISTRATION se register/login karo.');show('login');return}
+  var t=tournamentsCache.filter(function(x){return x.id===id})[0];
+  if(!t)return;
+  if(hasJoined(id)){alert('Tum pehle hi is tournament mein join kar chuke ho. Dobara join nahi ho sakta.');return}
+  pendingJoinId=id;
+  var bal=balance(),enough=bal>=t.entry;
+  document.getElementById('joinModalBody').innerHTML=
+    '<p class="muted">Confirm dabane par tum tournament mein join ho jaoge aur entry fee coins se kat jayegi.</p>'
+   +'<div class="row"><span>Tournament</span><b>'+esc(t.title)+'</b></div>'
+   +'<div class="row"><span>Mode</span><b>'+esc(t.mode)+'</b></div>'
+   +'<div class="row"><span>Date / Time</span><b>'+esc(whenText(t))+'</b></div>'
+   +'<div class="row"><span>Entry Fee</span><b>Rs '+esc(t.entry)+' coins</b></div>'
+   +'<div class="row"><span>Tumhare Coins</span><b>🪙 '+bal+'</b></div>'
+   +'<div class="row"><span>Real Name</span><b>'+esc(me.real_name)+'</b></div>'
+   +'<div class="row"><span>In-Game Name</span><b>'+esc(me.ign)+'</b></div>'
+   +'<div class="row"><span>In-Game UID</span><b>'+esc(me.uid)+'</b></div>';
+  var btn=document.getElementById('joinConfirmBtn');
+  btn.disabled=!enough;
+  if(enough){var m=document.getElementById('joinModalMsg');m.className='msg';m.textContent=''}
+  else msg('joinModalMsg','Coins kam hain. Entry ke liye Rs '+t.entry+' coins chahiye, tumhare paas '+bal+' coins hain. Pehle WITHDRAW & DEPOSIT se deposit karo.',false);
+  document.getElementById('joinModal').classList.add('show');
+}
+function closeJoinModal(){pendingJoinId='';document.getElementById('joinModal').classList.remove('show')}
+function confirmJoin(){
+  var id=pendingJoinId;
+  if(!id||!me){closeJoinModal();return}
+  var t=tournamentsCache.filter(function(x){return x.id===id})[0];
+  if(!t){closeJoinModal();return}
+  var btn=document.getElementById('joinConfirmBtn');btn.disabled=true;
+  sb('/players?select=*&uid=eq.'+enc(me.uid)).then(function(rows){
+    var p=rows&&rows[0];
+    if(!p)throw new Error('Account nahi mila');
+    if((p.coins||0)<t.entry)throw new Error('Coins kam hain. Pehle deposit karo.');
+    return sb('/entries?select=*&tournament_id=eq.'+enc(id)+'&uid=eq.'+enc(me.uid)).then(function(ex){
+      if(ex&&ex.length)throw new Error('Tum pehle hi join kar chuke ho.');
+      return sb('/players?uid=eq.'+enc(me.uid),'PATCH',{coins:(p.coins||0)-t.entry}).then(function(){
+        return sb('/entries','POST',{tournament_id:id,uid:String(me.uid),real_name:me.real_name,ign:me.ign})
+        .catch(function(e){
+          return sb('/players?uid=eq.'+enc(me.uid),'PATCH',{coins:p.coins||0}).then(function(){throw e});
+        });
+      });
+    });
+  }).then(function(){
+    closeJoinModal();
+    return refresh();
+  }).then(function(){
+    alert('Join ho gaya, '+me.ign+'! Tumhara naam, UID aur in-game name admin ko player list mein nazar aayega. Room ID/password match time par milega.');
+  }).catch(function(e){
+    btn.disabled=false;
+    msg('joinModalMsg',netErr(e),false);
+  });
+}
+function copyNum(){
+  var n='03497741119';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(function(){alert('Number copy ho gaya: '+n)},function(){alert(n)})}
+  else alert(n);
+}
+var sshotData='';
+document.getElementById('sshot').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var max=700,sc=Math.min(1,max/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      sshotData=c.toDataURL('image/jpeg',0.6);
+      document.getElementById('sshotPreview').innerHTML='<img src="'+sshotData+'" alt="Screenshot">';
+    };
+    img.onerror=function(){alert('Screenshot load nahi hua, dobara select karo.')};
+    img.src=String(r.result);
+  };
+  r.readAsDataURL(f);
+});
+function submitDeposit(){
+  var amt=parseInt(document.getElementById('depAmount').value,10);
+  var num=document.getElementById('depMyNum').value.trim();
+  var name=document.getElementById('depMyName').value.trim();
+  var uid=document.getElementById('depUid').value.trim();
+  if(!amt||amt<=0)return msg('depMsg','Amount sahi likho.',false);
+  if(!num||!name)return msg('depMsg','Apna JazzCash number aur naam likho.',false);
+  if(!uid)return msg('depMsg','Apni real In-Game UID likho.',false);
+  if(!sshotData)return msg('depMsg','Payment ka screenshot select karo.',false);
+  msg('depMsg','Bhej raha hai…',true);
+  sb('/wallet_requests','POST',{type:'Deposit',uid:uid,amount:amt,number:num,name:name,screenshot:sshotData,status:'pending'})
+  .then(function(){
+    msg('depMsg','Deposit request admin ko bhej di gayi hai. Admin screenshot check karke coins tumhari UID '+uid+' par bhejega.',true);
+    sshotData='';document.getElementById('sshotPreview').innerHTML='';
+    refresh();
+  }).catch(function(e){msg('depMsg',netErr(e),false)});
+}
+function submitWithdraw(){
+  var amt=parseInt(document.getElementById('wdAmount').value,10);
+  var num=document.getElementById('wdNum').value.trim();
+  var name=document.getElementById('wdName').value.trim();
+  var uid=document.getElementById('wdUid').value.trim();
+  if(!amt||amt<=0)return msg('wdMsg','Amount sahi likho.',false);
+  if(!num||!name||!uid)return msg('wdMsg','Apna JazzCash number, naam aur In-Game UID likho.',false);
+  msg('wdMsg','Bhej raha hai…',true);
+  sb('/players?select=coins&uid=eq.'+enc(uid)).then(function(rows){
+    var p=rows&&rows[0];
+    if(!p)throw new Error('Is UID ka account register nahi hai. Pehle register karo.');
+    if(amt>(p.coins||0))throw new Error('Coins kam hain. Tumhare coins: '+(p.coins||0));
+    return sb('/wallet_requests','POST',{type:'Withdraw',uid:uid,amount:amt,number:num,name:name,status:'pending'});
+  }).then(function(){
+    msg('wdMsg','Withdraw request admin ko bhej di gayi hai. Admin approve karke JazzCash '+num+' par bhejega.',true);
+    refresh();
+  }).catch(function(e){msg('wdMsg',netErr(e),false)});
+}
+function register(){
+  var name=document.getElementById('regName').value.trim();
+  var ign=document.getElementById('regIgn').value.trim();
+  var uid=document.getElementById('regUid').value.trim();
+  var pass=document.getElementById('regPass').value;
+  if(!name||!ign||!uid||!pass)return msg('regMsg','Sab khane bharo: real name, in-game name, UID aur password.',false);
+  msg('regMsg','Register kar raha hai…',true);
+  sb('/players?select=uid&uid=eq.'+enc(uid)).then(function(rows){
+    if(rows&&rows.length)throw new Error('Ye UID pehle se register hai. Login karo.');
+    return sb('/players','POST',{uid:uid,real_name:name,ign:ign,password:pass,coins:0});
+  }).then(function(rows){
+    me=rows[0];LS.set('session',uid);
+    msg('regMsg','Register ho gaya, '+ign+'! Ab HOME se tournament join kar sakte ho.',true);
+    refresh();
+  }).catch(function(e){msg('regMsg',netErr(e),false)});
+}
+function login(){
+  var uid=document.getElementById('loginUid').value.trim();
+  var pass=document.getElementById('loginPass').value;
+  if(!uid||!pass)return msg('loginMsg','UID aur password likho.',false);
+  msg('loginMsg','Login kar raha hai…',true);
+  sb('/players?select=*&uid=eq.'+enc(uid)).then(function(rows){
+    var p=rows&&rows[0];
+    if(!p)throw new Error('Ye UID register nahi hai. Pehle register karo.');
+    if(p.password!==pass)throw new Error('Password galat hai.');
+    me=p;LS.set('session',uid);
+    msg('loginMsg','Login ho gaya, '+p.ign+'!',true);
+    refresh();
+  }).catch(function(e){msg('loginMsg',netErr(e),false)});
+}
+function logout(){LS.set('session',null);me=null;myRequests=[];render()}
+
+/* ===== ADMIN ===== */
+var ADMIN_HASH='h-1386643076';
+function isAdmin(){return LS.get('adminSession',false)===true}
+function adminLogin(){
+  var pass=document.getElementById('adminPass').value;
+  if(hash(pass)!==ADMIN_HASH)return msg('adminLoginMsg','Admin password galat hai.',false);
+  LS.set('adminSession',true);
+  document.getElementById('adminPass').value='';
+  refresh();
+}
+function adminLogout(){LS.set('adminSession',false);adminPlayers=[];adminRequests=[];render()}
+function clearTournamentForm(){
+  ['tfId','tfTitle','tfDate','tfTime','tfPrize','tfEntry','tfRoomId','tfRoomPass'].forEach(function(id){document.getElementById(id).value=''});
+  document.getElementById('tfReveal').checked=false;
+}
+function saveTournament(){
+  if(!isAdmin())return;
+  var id=document.getElementById('tfId').value;
+  var t={id:id||('t'+Date.now()),
+    mode:document.getElementById('tfMode').value,
+    title:document.getElementById('tfTitle').value.trim(),
+    date:document.getElementById('tfDate').value||null,
+    time:document.getElementById('tfTime').value||null,
+    prize:document.getElementById('tfPrize').value.trim(),
+    entry:parseInt(document.getElementById('tfEntry').value,10)||0,
+    room_id:document.getElementById('tfRoomId').value.trim(),
+    room_pass:document.getElementById('tfRoomPass').value.trim(),
+    reveal:document.getElementById('tfReveal').checked};
+  if(!t.title)return msg('tfMsg','Tournament ka title likho.',false);
+  msg('tfMsg','Save kar raha hai…',true);
+  var p=id?sb('/tournaments?id=eq.'+enc(id),'PATCH',t):sb('/tournaments','POST',t);
+  p.then(function(){
+    clearTournamentForm();
+    msg('tfMsg','Tournament save ho gaya: '+t.title+'. Ab sab players ko nazar aayega.',true);
+    refresh();
+  }).catch(function(e){msg('tfMsg',netErr(e),false)});
+}
+function editTournament(id){
+  var t=tournamentsCache.filter(function(x){return x.id===id})[0];if(!t)return;
+  document.getElementById('tfId').value=t.id;
+  document.getElementById('tfMode').value=t.mode;
+  document.getElementById('tfTitle').value=t.title||'';
+  document.getElementById('tfDate').value=t.date||'';
+  document.getElementById('tfTime').value=t.time||'';
+  document.getElementById('tfPrize').value=t.prize||'';
+  document.getElementById('tfEntry').value=t.entry||0;
+  document.getElementById('tfRoomId').value=t.room_id||'';
+  document.getElementById('tfRoomPass').value=t.room_pass||'';
+  document.getElementById('tfReveal').checked=!!t.reveal;
+  window.scrollTo(0,0);
+}
+function deleteTournament(id){
+  if(!confirm('Ye tournament delete karna hai?'))return;
+  sb('/entries?tournament_id=eq.'+enc(id),'DELETE').then(function(){
+    return sb('/tournaments?id=eq.'+enc(id),'DELETE');
+  }).then(refresh).catch(function(e){alert(netErr(e))});
+}
+var coinTarget=null;
+function lookupCoinPlayer(){
+  var uid=document.getElementById('coinUid').value.trim();
+  var amt=parseInt(document.getElementById('coinAmt').value,10);
+  coinTarget=null;
+  document.getElementById('coinSendBtn').style.display='none';
+  if(!uid)return msg('coinMsg','Player ki In-Game UID likho.',false);
+  if(!amt||amt<=0)return msg('coinMsg','Coins ki tadaad sahi likho.',false);
+  msg('coinMsg','Player check kar raha hai…',true);
+  sb('/players?select=*&uid=eq.'+enc(uid)).then(function(rows){
+    var u=rows&&rows[0];
+    if(!u){
+      document.getElementById('coinPlayerInfo').innerHTML='';
+      return msg('coinMsg','Is UID ka koi player register nahi hai. UID check karo — coins sirf exact UID par jayenge.',false);
+    }
+    coinTarget=u;
+    document.getElementById('coinPlayerInfo').innerHTML=
+      '<div class="row"><span>Player</span><b>'+esc(u.real_name)+' ('+esc(u.ign)+')</b></div>'
+     +'<div class="row"><span>UID</span><b>'+esc(u.uid)+'</b></div>'
+     +'<div class="row"><span>Abhi Coins</span><b>🪙 '+(u.coins||0)+'</b></div>'
+     +'<div class="row"><span>Bhejne ke baad</span><b>🪙 '+((u.coins||0)+amt)+'</b></div>';
+    document.getElementById('coinSendBtn').style.display='block';
+    msg('coinMsg','Player mil gaya. Naam check karke "Coins Bhej Do" dabao.',true);
+  }).catch(function(e){msg('coinMsg',netErr(e),false)});
+}
+function addCoins(uid,amt){
+  return sb('/players?select=coins&uid=eq.'+enc(uid)).then(function(rows){
+    var p=rows&&rows[0];
+    if(!p)throw new Error('Is UID ka player register nahi hai: '+uid);
+    var next=(p.coins||0)+amt;
+    if(next<0)throw new Error('Player ke coins kam hain, ye nahi ho sakta.');
+    return sb('/players?uid=eq.'+enc(uid),'PATCH',{coins:next});
+  });
+}
+function sendCoins(){
+  if(!isAdmin()||!coinTarget)return;
+  var amt=parseInt(document.getElementById('coinAmt').value,10);
+  if(!amt||amt<=0)return msg('coinMsg','Pehle player check karo.',false);
+  if(!confirm(amt+' coins '+coinTarget.real_name+' ('+coinTarget.ign+'), UID '+coinTarget.uid+' ko bhejne hain?'))return;
+  var target=coinTarget;
+  addCoins(target.uid,amt).then(function(){
+    var hist=LS.get('coinHistory',[]);
+    hist.push({uid:target.uid,ign:target.ign,amount:amt,date:new Date().toISOString().slice(0,10)});
+    LS.set('coinHistory',hist);
+    coinTarget=null;
+    document.getElementById('coinSendBtn').style.display='none';
+    document.getElementById('coinPlayerInfo').innerHTML='';
+    msg('coinMsg',amt+' coins bhej diye gaye.',true);
+    refresh();
+  }).catch(function(e){msg('coinMsg',netErr(e),false)});
+}
+function decideRequest(id,approve){
+  if(!isAdmin())return;
+  var r=adminRequests.filter(function(x){return x.id===id})[0];
+  if(!r||r.status!=='pending')return;
+  if(approve&&r.type==='Withdraw'&&!confirm('Withdraw approve karna hai? Rs '+r.amount+' JazzCash '+r.number+' ('+r.name+') par bhejna hai, coins kat jayenge.'))return;
+  if(approve&&r.type==='Deposit'&&!confirm('Deposit approve karna hai? '+r.amount+' coins UID '+r.uid+' par chale jayenge.'))return;
+  if(!approve&&!confirm('Ye request reject karni hai?'))return;
+  var p=Promise.resolve();
+  if(approve)p=addCoins(r.uid,r.type==='Deposit'?r.amount:-r.amount);
+  p.then(function(){
+    return sb('/wallet_requests?id=eq.'+enc(id),'PATCH',{status:approve?'approved':'rejected'});
+  }).then(refresh).catch(function(e){alert(netErr(e))});
+}
+function renderAdmin(){
+  var loginCard=document.getElementById('adminLoginCard'),area=document.getElementById('adminArea');
+  if(!loginCard||!area)return;
+  var on=isAdmin();
+  loginCard.style.display=on?'none':'block';
+  area.style.display=on?'block':'none';
+  if(!on)return;
+  document.getElementById('adminTournaments').innerHTML=tournamentsCache.map(function(t){
+    var list=entriesFor(t.id);
+    return '<div class="card" style="background:#0e1326"><span class="tag">'+esc(t.mode)+'</span><h3>'+esc(t.title)+'</h3>'
+    +'<div class="row"><span>Date / Time</span><b>'+esc(whenText(t))+'</b></div>'
+    +'<div class="row"><span>Prize Pool</span><b>'+esc(t.prize||'-')+'</b></div>'
+    +'<div class="row"><span>Entry Fee</span><b>Rs '+esc(t.entry)+'</b></div>'
+    +'<div class="row"><span>Room ID</span><b>'+esc(t.room_id||'—')+'</b></div>'
+    +'<div class="row"><span>Room Password</span><b>'+esc(t.room_pass||'—')+'</b></div>'
+    +'<div class="row"><span>Reveal</span><b>'+(t.reveal?'Haan, dikh raha hai':'Nahi, time par dikhega')+'</b></div>'
+    +'<h3 style="margin-top:14px">👥 Joined Players ('+list.length+')</h3>'
+    +(list.length?list.map(function(x,i){
+        return '<div class="playeritem"><b>'+(i+1)+'. '+esc(x.ign)+'</b>'
+        +'<div class="row"><span>Real Name</span><b>'+esc(x.real_name)+'</b></div>'
+        +'<div class="row"><span>In-Game Name</span><b>'+esc(x.ign)+'</b></div>'
+        +'<div class="row"><span>In-Game UID</span><b>'+esc(x.uid)+'</b></div>'
+        +(x.joined_at?'<div class="row"><span>Join Time</span><b>'+esc(String(x.joined_at).replace('T',' ').slice(0,16))+'</b></div>':'')
+        +'</div>';
+      }).join(''):'<p class="muted">Abhi koi player join nahi hua.</p>')
+    +'<div class="btnrow"><button class="btn alt small" onclick="editTournament(\''+esc(t.id)+'\')">Edit Karo</button>'
+    +'<button class="btn danger small" onclick="deleteTournament(\''+esc(t.id)+'\')">Delete Karo</button></div></div>';
+  }).join('')||'<p class="muted">Abhi koi tournament nahi hai. Upar wale form se apna pehla tournament banao.</p>';
+  document.getElementById('adminRequests').innerHTML=adminRequests.length?adminRequests.map(function(r){
+    return '<div class="card" style="background:#0e1326"><h3>'+esc(r.type)+' — Rs '+esc(r.amount)+' — '+esc(r.status)+'</h3>'
+    +'<div class="row"><span>Naam</span><b>'+esc(r.name||'-')+'</b></div>'
+    +'<div class="row"><span>JazzCash Number</span><b>'+esc(r.number||'-')+'</b></div>'
+    +'<div class="row"><span>In-Game UID</span><b>'+esc(r.uid)+'</b></div>'
+    +'<div class="row"><span>Date</span><b>'+esc(String(r.created_at||'').slice(0,10))+'</b></div>'
+    +(r.screenshot?'<img class="reqimg" src="'+r.screenshot+'" alt="Payment screenshot">':'')
+    +(r.status==='pending'
+      ?'<div class="btnrow"><button class="btn green small" onclick="decideRequest('+r.id+',true)">Approve Karo</button>'
+       +'<button class="btn danger small" onclick="decideRequest('+r.id+',false)">Reject Karo</button></div>':'')
+    +'</div>';
+  }).join(''):'<p class="muted">Abhi koi deposit/withdraw request nahi.</p>';
+  document.getElementById('adminPlayers').innerHTML=adminPlayers.length?adminPlayers.map(function(u){
+    return '• <b>'+esc(u.ign)+'</b> ('+esc(u.real_name)+') — UID '+esc(u.uid)+' — 🪙 '+(u.coins||0);
+  }).join('<br>'):'Abhi koi player register nahi.';
+  var hist=LS.get('coinHistory',[]);
+  document.getElementById('coinHistory').innerHTML=hist.length?hist.slice().reverse().map(function(h){
+    return '• '+esc(h.amount)+' coins → '+esc(h.ign)+' (UID '+esc(h.uid)+') — '+esc(h.date);
+  }).join('<br>'):'Abhi koi coins nahi bheje.';
+}
+refresh();
+</script>
+</body>
+</html>
